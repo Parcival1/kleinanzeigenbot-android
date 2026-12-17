@@ -3,7 +3,9 @@
     "version": "1.2",
     "datum": "2026-11-07",
     "punkte": [
-      "Updates kommen jetzt vom eigenen KleinanzeigenBot-Server statt von GitHub. Die App prüft jede neue Version vor dem Installieren mit einer Prüfsumme."
+      "Die App verbindet sich fest mit https://kleinanzeigenbot.lel-tech.de – keine Adresse mehr einzugeben, unterwegs und im WLAN.",
+      "Updates kommen vom KleinanzeigenBot-Server statt von GitHub; jede neue Version wird vor dem Installieren mit einer Prüfsumme geprüft.",
+      "Nur noch verschlüsselte Verbindungen (HTTPS)."
     ]
   },
   {

@@ -1,11 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Der Inventar-Server läuft im eigenen Netz meist ohne HTTPS. Die App lädt
-     nur Seiten dieses Servers; alles andere öffnet der Browser. -->
+<!-- Ab 1.2 nur HTTPS mit System-Zertifikaten (keine vom Nutzer installierten).
+     Unverschlüsselt nur:
+     - 10.0.2.2: Testserver des Rauchtests im Emulator (gibt es auf echten Handys nicht als Server der App).
+     - 192.168.20.14: Authentik im LAN, solange es keine HTTPS-Adresse hat (Anmeldung in der App).
+       Entfernen, sobald OIDC_ISSUER auf https umgestellt ist. -->
 <network-security-config>
-    <base-config cleartextTrafficPermitted="true">
+    <base-config cleartextTrafficPermitted="false">
         <trust-anchors>
             <certificates src="system" />
-            <certificates src="user" />
         </trust-anchors>
     </base-config>
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">10.0.2.2</domain>
+        <domain includeSubdomains="false">192.168.20.14</domain>
+    </domain-config>
 </network-security-config>
